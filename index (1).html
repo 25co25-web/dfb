@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QueueEase – Digital queue tokens for any business</title>
+<meta name="description" content="QueueEase lets clinics, hospitals, cafes and shops run digital queues. Customers scan a QR, pick a department or doctor, verify their phone and get a token. Staff call the next person from a simple screen.">
+<meta name="theme-color" content="#0e6b5c">
+<meta property="og:title" content="QueueEase – Digital queue tokens for any business"><meta property="og:description" content="Scan a QR, get a token, skip the crowd. Queue management for clinics, cafes, shops and more."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc933'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='%233a2a00' font-family='sans-serif'%3EQ%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&display=swap">
+<style>
+:root{--bg:#eaf1ee;--cd:#fff;--tx:#0e2a26;--mu:#5d7570;--pr:#0e6b5c;--pt:#fff;--tk:#ffc933;--tt:#3a2a00;--bd:#d3e0db;--er:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1a17;--cd:#12302b;--tx:#e6f2ee;--mu:#8fb0a8;--pr:#3fc2a8;--pt:#04201b;--bd:#1f4a42;--er:#ff7a6b}}
+:root[data-theme="dark"]{--bg:#0a1a17;--cd:#12302b;--tx:#e6f2ee;--mu:#8fb0a8;--pr:#3fc2a8;--pt:#04201b;--bd:#1f4a42;--er:#ff7a6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.big,.brand{font-family:Sora,system-ui,sans-serif;margin:0}
+a{color:var(--pr)}
+.w{max-width:760px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px}
+.brand{font-size:19px;text-decoration:none;color:var(--tx);font-weight:700}
+.brand i{font-style:normal;background:var(--tk);color:var(--tt);padding:1px 8px;border-radius:6px;margin-right:6px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.mu{color:var(--mu);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+input,select{font:inherit;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);width:100%;margin:4px 0 10px}
+input[type=checkbox]{width:auto;margin:0}
+label{font-size:13px;color:var(--mu)}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:10px 14px;border:0;background:var(--pr);color:var(--pt);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--tk);outline-offset:2px}
+.b2{background:transparent;color:var(--pr);border:1px solid var(--pr)}
+.bd{background:transparent;color:var(--er);border:1px solid var(--er);padding:5px 9px;font-size:13px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--bd);margin-bottom:8px;padding:13px}
+.opt:hover{border-color:var(--pr)}
+.opt small{display:block;color:var(--mu);font-weight:400}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.dg .opt{margin:0;text-align:center}
+.stub{background:var(--tk);color:var(--tt);border-radius:14px;padding:18px;text-align:center;position:relative;margin-bottom:14px;-webkit-mask:radial-gradient(circle 11px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.stub .big{font-size:56px;line-height:1.1}
+.stub hr{border:0;border-top:2px dashed #3a2a0055;margin:12px 0}
+.big{font-size:44px;font-weight:700}
+.tag{font-size:12px;padding:2px 8px;border-radius:20px;background:var(--bg);border:1px solid var(--bd);color:var(--mu)}
+.tag.p{background:var(--tk);color:var(--tt);border-color:var(--tk)}
+.q{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--bd)}
+.q .n{font-family:Sora,sans-serif;font-weight:700;min-width:46px}
+.q>div{flex:1}
+.demo{background:var(--tk);color:var(--tt);padding:10px 12px;border-radius:10px;margin-bottom:10px;font-size:14px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.tabs button.on{background:var(--pr);color:var(--pt);border-color:var(--pr)}
+.lnk{word-break:break-all;background:var(--bg);padding:8px 10px;border-radius:8px;font-size:13px;margin:4px 0 8px}
+#qr{display:inline-block;padding:8px;background:#fff;border-radius:8px}
+.err{color:var(--er);font-size:13px;margin:-4px 0 8px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:9;max-width:90%}
+.chips label{display:inline-flex;gap:4px;align-items:center;margin-right:8px;color:var(--tx)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--pr);font-weight:600}
+
+body.lp .top{display:none}body.lp .w{max-width:1080px;padding:0 18px 40px}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0;position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+.nav nav{display:flex;gap:18px;margin-left:auto;align-items:center}.nav a.l{color:var(--mu);text-decoration:none;font-weight:500}.nav a.l:hover{color:var(--tx)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:44px 0 26px;position:relative}
+.hero:before{content:"";position:absolute;inset:-50px -8% auto;height:420px;background:radial-gradient(closest-side at 25% 40%,#ffc93366,transparent),radial-gradient(closest-side at 80% 35%,#0e6b5c55,transparent);z-index:-1;filter:blur(12px)}
+.hero h1{font-size:clamp(34px,5.6vw,56px);line-height:1.08;letter-spacing:-.02em}
+.gt{background:linear-gradient(90deg,var(--pr),#e0a800);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:4px 12px;font-size:13px;color:var(--mu);margin-bottom:14px;background:var(--cd)}
+.cta{display:inline-block;padding:13px 22px;border-radius:12px;background:var(--pr);color:var(--pt);font-weight:700;text-decoration:none}
+.cta.o{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.sec{padding:46px 0;scroll-margin-top:64px}.sec h2{font-size:clamp(26px,4vw,38px);text-align:center;letter-spacing:-.01em}.sec .sub{text-align:center;color:var(--mu);max-width:580px;margin:8px auto 28px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.ft{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:20px}.ft i{font-style:normal;font-size:26px;display:block;margin-bottom:8px}.ft h3{font-size:17px;margin-bottom:4px}.ft p{margin:0;color:var(--mu)}
+.ft ul{padding-left:18px;margin:10px 0 16px;color:var(--mu)}.ft.hot{border:2px solid var(--pr)}.price{font-family:Sora,sans-serif;font-size:34px;font-weight:700}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tk);color:var(--tt);font-weight:700;margin-bottom:8px}
+.chips2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.chips2 span{background:var(--cd);border:1px solid var(--bd);border-radius:99px;padding:8px 16px}
+.cb{background:linear-gradient(135deg,#0e6b5c,#0a3f37);color:#fff;border-radius:22px;padding:42px 20px;text-align:center}.cb .cta{background:var(--tk);color:var(--tt)}
+.faq details{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:10px}.faq summary{color:var(--tx)}.faq p{margin:8px 0 0;color:var(--mu)}
+footer{border-top:1px solid var(--bd);margin-top:34px;padding:22px 0;color:var(--mu);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.nav nav .l{display:none}}
+</style></head><body>
+<div class="w"><div class="top"><a class="brand" href="#"><i>Q</i>QueueEase</a><span class="mu" id="who"></span></div><div id="app"></div><noscript><div class=card>QueueEase needs JavaScript to run.</div></noscript></div>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const CFG={url:'https://pfklsqoblkgachxqdjqh.supabase.co',key:'sb_publishable_php1sTQbloh7pFeQJyUUuw_HqLS0Vg7'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function rpc(fn,a){
+  const h={'Content-Type':'application/json',apikey:CFG.key};if(CFG.key.startsWith('eyJ'))h.Authorization='Bearer '+CFG.key;
+  let r;try{r=await fetch(CFG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(a||{})})}catch(e){throw new Error('Cannot reach the server. Check your internet connection.')}
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){j=t}
+  if(!r.ok)throw new Error((j&&j.message)||'Request failed');
+  if(j&&typeof j==='object'&&!Array.isArray(j)&&typeof j.error==='string')throw new Error(j.error);return j}
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let ME=LS.get('qe_me',''),SESS=LS.get('qe_sess',''),S={v:'home',slug:'',c:{step:'dept'},tab:'a',org:null,sv:null,cfg:null,cnt:{},mine:[],sp:'any',sd:''},A=null;
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),TODAY=()=>ds(new Date());
+const days=n=>Array.from({length:n},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return ds(d)});
+const dl=s=>new Date(s+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}),dow=s=>new Date(s+'T00:00').getDay();
+const uid=()=>Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6);
+const dep=(o,id)=>o.depts.find(d=>d.id===id);
+const pvs=d=>d.pv.length?d.pv:[{id:'any',name:'Any available',days:[0,1,2,3,4,5,6],from:'09:00',to:'18:00'}];
+const advOn=(o,d)=>o.advAll||d.adv;
+const base=()=>location.href.split('#')[0];
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)}
+const run=async f=>{try{await f()}catch(x){toast(x.message||'Something went wrong')}};
+function addRecent(s,n){const R=LS.get('qe_recent',[]).filter(x=>x.slug!==s);R.unshift({slug:s,name:n});LS.set('qe_recent',R.slice(0,6))}
+/* ---------- views ---------- */
+function home(){return `<div id=hero>
+<header class=nav><a class=brand href="#"><i>Q</i>QueueEase</a><nav><a class=l href="#features">Features</a><a class=l href="#how">How it works</a><a class=l href="#pricing">Pricing</a><a class=l href="#faq">FAQ</a><a class=l href="#login">Log in</a><a class=cta href="#start" style="padding:9px 16px">Get started</a></nav></header>
+<section class=hero><div><span class=pill>🎟️ Digital queues for any business</span><h1>Let customers <span class=gt>skip the line</span>, not the service.</h1>
+<p class=mu style="font-size:18px;max-width:520px">Customers scan a QR, pick a department or doctor, verify their phone and get a token. Your staff call the next person from one simple screen.</p>
+<div class=row style="margin:20px 0 12px"><a class=cta href="#start">Create your queue — free</a><a class="cta o" href="#how">See how it works</a></div>
+</div>
+<div><div class=stub style="max-width:320px;margin:auto;transform:rotate(2deg)"><div>Your Clinic · Cardiology · Dr. Rao</div><hr><div class=mu style="color:var(--tt)">Your token</div><div class=big>#12</div><hr><div>Position in queue: <b>3</b></div><div>Advance booking · Tomorrow</div></div></div></section>
+<section class=sec id=features><h2>Everything a busy counter needs</h2><p class=sub>No app to install, no hardware, and almost nothing to configure.</p><div class=g3>
+<div class=ft><i>📱</i><h3>QR token booking</h3><p>One QR for your whole organisation. Customers pick a department and get a token on their own phone.</p></div>
+<div class=ft><i>🩺</i><h3>Doctor-wise queues</h3><p>Add doctors with their own working days and hours. Customers see available dates with the queue size for each.</p></div>
+<div class=ft><i>⭐</i><h3>Advance booking priority</h3><p>Turn it on per department or for everyone. Advance bookings are served before walk-ins.</p></div>
+<div class=ft><i>🔐</i><h3>Verified by phone</h3><p>Every token is tied to your mobile number. Up to 5 people per number, per counter, per day. New numbers get a Customer ID automatically.</p></div>
+<div class=ft><i>🖥️</i><h3>One-screen counter</h3><p>Call next, call again, skip or serve. Find a customer by phone number or Customer ID. No timers to fight with.</p></div>
+<div class=ft><i>🏪</i><h3>Works for any business</h3><p>No presets. Name your departments and doctors your way, from clinics to cafés.</p></div></div></section>
+<section class=sec id=how><h2>Live in under 10 minutes</h2><p class=sub>From sign-up to your first token.</p><div class=g3>
+<div class=ft><span class=num>1</span><h3>Register</h3><p>Create your organisation. A first department is ready for you, with its own staff code.</p></div>
+<div class=ft><span class=num>2</span><h3>Share your QR</h3><p>Add departments and doctors, then display the QR at your entrance or send the link.</p></div>
+<div class=ft><span class=num>3</span><h3>Serve the queue</h3><p>Staff sign in with a department code and call people as they arrive.</p></div></div></section>
+<section class=sec><h2>Built for every counter</h2><p class=sub></p><div class=chips2><span>🏥 Clinics &amp; hospitals</span><span>💈 Salons</span><span>☕ Cafés &amp; restaurants</span><span>🏦 Banks &amp; offices</span><span>🔧 Service centres</span><span>🏛️ Public counters</span></div></section>
+<section class=sec id=pricing><h2>Simple pricing</h2><p class=sub>Start free. Add more when you grow.</p><div class=g3>
+<div class="ft hot"><h3>Free</h3><div class=price>₹0</div><ul><li>1 organisation</li><li>Unlimited departments &amp; doctors</li><li>QR token booking by phone number</li><li>Advance booking &amp; priority</li><li>Staff counter screen</li></ul><a class=cta href="#start">Get started</a></div>
+<div class=ft><h3>Pro <span class=tag>Coming soon</span></h3><div class=price>—</div><ul><li>SMS notifications</li><li>Wait-time analytics</li><li>Multiple branches</li></ul></div>
+<div class=ft><h3>Business <span class=tag>Coming soon</span></h3><div class=price>Let’s talk</div><ul><li>Custom branding</li><li>Priority support</li></ul></div></div></section>
+<section class="sec faq" id=faq><h2>Questions, answered</h2><p class=sub></p><div style="max-width:720px;margin:auto">
+<details><summary>Do customers need to install an app?</summary><p>No. They scan the QR and everything works in the phone browser.</p></details>
+<details><summary>How does advance booking work?</summary><p>You can enable it for a department or for all. Customers pick an available date up to two weeks ahead, and advance bookings are served before walk-ins.</p></details>
+<details><summary>What if a called customer isn’t there?</summary><p>Staff choose whether to skip to the next token or call again. There is no fixed timer.</p></details>
+<details><summary>How do customers confirm at the counter?</summary><p>They give their phone number or Customer ID.</p></details>
+<details><summary>Can I run queues for individual doctors?</summary><p>Yes. Add doctors with their own working days and hours, and bookings are kept doctor-wise.</p></details>
+<details><summary>How long does setup take?</summary><p>Registering takes about two minutes. Most owners are ready to share their QR in under ten.</p></details></div></section>
+<section class=cb><h2 style="font-size:clamp(24px,4vw,34px)">Ready to cut the waiting-room crowd?</h2><p style="opacity:.85">Create your organisation and share your first QR today.</p><a class=cta href="#start">Get started — it’s free</a></section>
+<footer><span>© 2026 QueueEase</span><span><a href="#features">Features</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a> · <a href="#login">Log in</a></span></footer></div>`}
+function start(){return `<div class=card><h2>Create your organisation</h2><p class=mu>Takes about two minutes. A first department is created for you.</p>
+  <form data-f=reg><label>Organisation name</label><input name=n required placeholder="e.g. Sunrise Clinic">
+  <label>Your name</label><input name=o required><label>Email</label><input name=e type=email required><label>Password (6+ characters)</label><input name=p type=password required minlength=6><div id=le class=err></div>
+  <button>Create organisation</button></form><p class=mu>Already registered? <a href="#login">Log in</a></p></div>`}
+function findOrg(){const R=LS.get('qe_recent',[]);return `<div class=card><h2>Log in</h2><p class=mu>Enter your organisation’s name from its login link (the part after <b>#o-</b>), or paste the whole link.</p>
+  <form data-f=find><label>Organisation link</label><input name=s required placeholder="e.g. sunrise-clinic"><div id=le class=err></div><button>Continue</button></form><p class=mu>New here? <a href="#start">Create an organisation</a></p></div>
+  ${R.length?`<div class=card><b>Recently opened</b>${R.map(o=>`<div class="q"><div><b>${esc(o.name)}</b></div><a href="#o-${o.slug}">Staff &amp; admin</a><a href="#q-${o.slug}">Customer page</a></div>`).join('')}</div>`:''}`}
+function portal(){
+  if(!S.org)return`<div class=card>Organisation not found. <a href="#">Go home</a></div>`;
+  if(A&&A.slug===S.slug)return A.role==='admin'?admin():staff();
+  return `<div class=card><h2>${esc(S.org.name)}</h2><p class=mu>Sign in to manage queues.</p>
+  <div class=tabs><button data-a=tab data-id=a class="${S.tab==='a'?'on':''}">Owner login</button><button data-a=tab data-id=s class="${S.tab==='s'?'on':''}">Department code</button></div>
+  ${S.tab==='a'?`<form data-f=lin><label>Email</label><input name=e type=email required><label>Password</label><input name=p type=password required><div id=le class=err></div><button>Sign in</button></form>`
+  :`<form data-f=lcode><label>Department code</label><input name=c required autocapitalize=characters placeholder="Enter your department code"><div id=le class=err></div><button>Open counter</button></form>`}
+  <p class=mu>Customer page: <a href="#q-${S.slug}">open</a></p></div>`}
+function admin(){
+  const o=S.cfg,cl=base()+'#q-'+o.slug,pl=base()+'#o-'+o.slug;
+  return `<div class="row sp"><h2>${esc(o.name)}</h2><button class=b2 data-a=out>Sign out</button></div><p class=mu>Owner dashboard</p>
+  <div class=card><b>1. Share with customers</b><p class=mu>Print or display this QR at your entrance.</p><div class=row style="align-items:flex-start"><div id=qr></div><div style="flex:1;min-width:200px"><div class=mu>Customer link</div><div class=lnk>${cl}</div><button class=b2 data-a=copy data-id="${cl}">Copy customer link</button><div class=mu style="margin-top:10px">Staff &amp; admin login link</div><div class=lnk>${pl}</div><button class=b2 data-a=copy data-id="${pl}">Copy login link</button></div></div></div>
+  <div class=card><b>2. Booking</b><div class="row sp" style="margin-top:8px"><span>Allow advance booking in all departments<div class=mu>Advance bookings are served before walk-ins. You can also set this per department below.</div></span><input type=checkbox ${o.advAll?'checked':''} data-a=tgall style="width:22px;height:22px"></div></div>
+  <div class=card><b>3. Departments</b><p class=mu>Share each department’s code with its counter staff.</p>
+  ${o.depts.map(d=>`<div class=card style="background:var(--bg)"><div class="row sp"><div><b>${esc(d.name)}</b><div class=mu>Staff code: <b style="color:var(--tx)">${d.code||'(generated on save)'}</b></div></div><button class=bd data-a=deldep data-id="${d.id}">Delete</button></div>
+   <div class=row style="margin:8px 0"><label><input type=checkbox ${d.adv||o.advAll?'checked':''} ${o.advAll?'disabled':''} data-a=tgadv data-id="${d.id}"> Advance booking</label></div>
+   ${d.pv.map(p=>`<div class="q"><div><b>${esc(p.name)}</b><div class=mu>${p.days.map(x=>DN[x]).join(', ')} · ${p.from}–${p.to}</div></div><button class=bd data-a=delpv data-id="${d.id}|${p.id}">Remove</button></div>`).join('')||'<div class=mu>No doctors added — customers book the department directly.</div>'}
+   <details><summary>Add a doctor</summary><form data-f=pv data-id="${d.id}"><label>Name</label><input name=n required placeholder="Dr. Sharma">
+   <div class=chips>${DN.map((x,i)=>`<label><input type=checkbox name=day value=${i} ${i>0&&i<6?'checked':''}>${x}</label>`).join('')}</div>
+   <div class=row style="margin-top:8px"><div style="flex:1"><label>From</label><input type=time name=f value="09:00" required></div><div style="flex:1"><label>To</label><input type=time name=t value="17:00" required></div></div><button>Add doctor</button></form></details></div>`).join('')}
+  <form data-f=dep class=row><input name=n required placeholder="New department name" style="flex:1;margin:0"><button>Add department</button></form></div>`}
+function staff(){
+  const sv=S.sv,P=sv.pv.length?sv.pv:[{id:'any',name:'Any'}];
+  return `<div class="row sp"><div><h2>${esc(sv.dept.name)}</h2><div class=mu>${esc(sv.org)} · counter</div></div><button class=b2 data-a=out>Sign out</button></div>
+  <div class="card row">${sv.pv.length?`<div style="flex:1;min-width:140px"><label>Doctor</label><select data-a=sp>${P.map(p=>`<option value="${p.id}" ${p.id===S.sp?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>`:''}
+  <div style="flex:1;min-width:140px"><label>Date</label><select data-a=sd>${days(14).map(x=>`<option value=${x} ${x===S.sd?'selected':''}>${x===TODAY()?'Today':dl(x)}</option>`).join('')}</select></div></div>
+  <div id=live>${live()}</div>
+  <div class=card><b>Mark served by phone or Customer ID</b><form data-f=look class=row style="margin-top:8px"><input name=k required placeholder="Phone number or C1001" style="flex:1;margin:0"><button>Mark served</button></form></div>
+  <div class=card><b>Book for a customer</b><p class=mu>For people at the counter, including future dates.</p><form data-f=sbook><label>Phone number</label><input name=ph inputmode=numeric required placeholder="10-digit mobile">
+  <label>Date</label><select name=dt>${days(14).map(x=>`<option value=${x}>${x===TODAY()?'Today':dl(x)}</option>`).join('')}</select><button>Issue token</button></form></div>`}
+function live(){
+  const q=S.sv.q,cur=q.find(t=>t.st==='called'),w=q.filter(t=>t!==cur);
+  return `<div class=card><div class=mu>Now calling</div>${cur?`<div class=big>#${cur.n}</div><div>${esc(cur.ph)} · ${cur.cid}${cur.calls>1?` · called ${cur.calls} times`:''}</div><div class=row style="margin-top:10px"><button data-a=sv data-id="${cur.id}">Mark served</button><button class=b2 data-a=again data-id="${cur.id}">Call again</button><button class=b2 data-a=skip data-id="${cur.id}">Skip</button></div>`
+  :`<div class=mu style="margin:6px 0 10px">Nobody called yet.</div><button data-a=next ${w.length?'':'disabled'}>Call next</button>`}</div>
+  <div class=card><b>Waiting (${w.length})</b>${w.map((t,i)=>`<div class=q><span class=n>#${t.n}</span><div>${esc(t.ph)} · ${t.cid}</div><span class="tag ${t.adv?'p':''}">${t.adv?'Advance':'Walk-in'}</span><span class=mu>${i+1}</span></div>`).join('')||'<div class=mu>The queue is empty.</div>'}</div>`}
+function cust(){
+  const o=S.org;if(!o)return`<div class=card>Organisation not found. <a href="#">Go home</a></div>`;
+  const c=S.c,hd=`<h2>${esc(o.name)}</h2><p class=mu>Get your token in a few taps.</p>`;
+  const me=ME&&SESS?`<button class=b2 data-a=me style="margin-bottom:12px">My queues</button>`:'';
+  const back=`<p><button class=b2 data-a=back>Back</button></p>`;
+  if(c.step==='me')return hd+me0()+`<button class=b2 data-a=restart>Book another token</button>`;
+  if(c.step==='dept')return hd+me+`<div class=card><b>Choose a department</b><div style="margin-top:10px">${o.depts.map(d=>`<button class=opt data-a=cd data-id="${d.id}">${esc(d.name)}<small>${d.pv.length?d.pv.length+' doctor'+(d.pv.length>1?'s':''):'Book directly'}</small></button>`).join('')||'<p class=mu>No departments yet.</p>'}</div></div>`;
+  const d=dep(o,c.d);
+  if(c.step==='pv')return hd+`<div class=card><b>Choose a doctor — ${esc(d.name)}</b><div style="margin-top:10px">${d.pv.map(p=>`<button class=opt data-a=cp data-id="${p.id}">${esc(p.name)}<small>${p.days.map(x=>DN[x]).join(', ')} · ${p.from}–${p.to}</small></button>`).join('')}</div></div>`+back;
+  const p=pvs(d).find(x=>x.id===c.p);
+  if(c.step==='date'){const L=days(advOn(o,d)?14:1).filter(x=>p.days.includes(dow(x)));
+    return hd+`<div class=card><b>${esc(d.name)}${d.pv.length?' · '+esc(p.name):''}</b><p class=mu>${advOn(o,d)?'Pick a date. Advance bookings are served before walk-ins.':'Token for today.'}</p>
+    ${L.length?`<div class=dg>${L.map(x=>`<button class=opt data-a=cdt data-id=${x}>${x===TODAY()?'Today':dl(x)}<small>${S.cnt[x]||0} in queue</small></button>`).join('')}</div>`:`<p class=mu>${esc(p.name)} is not available ${advOn(o,d)?'in the next two weeks':'today'}.</p>`}</div>`+back}
+  if(c.step==='phone')return hd+`<div class=card><b>${esc(d.name)} · ${dl(c.dt)}</b><p class=mu>Enter your mobile number. Max 5 people per number, per counter, per day.</p><form data-f=ph><label>Mobile number</label><input name=ph inputmode=numeric required placeholder="10-digit number" autofocus><div id=le class=err></div><button>Get token</button></form></div>`+back;
+  if(c.step==='done'){const t=S.mine.find(x=>x.id===c.res.id);return `<div class=stub><div>${esc(o.name)} · ${esc(d.name)}${d.pv.length?' · '+esc(p.name):''}</div><hr><div class=mu style="color:var(--tt)">Your token</div><div class=big>#${c.res.n}</div><hr><div>${dl(c.res.dt)} · Customer ID <b>${c.res.cid}</b></div><div>${t&&t.st==='called'?'<b>It’s your turn — go to the counter</b>':'Position in queue: <b>'+(t?t.pos:'—')+'</b>'}</div></div>
+    <p class=mu>${c.res.new?'Your account was created. ':''}At the counter, just tell them your phone number or Customer ID.</p><div class=row><button data-a=me>My queues</button><button class=b2 data-a=restart>Book another</button></div>`}}
+function me0(){
+  const cid=(S.mine[0]||{}).cid||'';
+  return `<div class=card><div class="row sp"><b>My queues</b><span class=mu>${esc(ME)} · ${cid}</span></div>${S.mine.map(t=>`<div class=q><span class=n>#${t.n}</span><div><b>${esc(t.org)} · ${esc(t.dept)}</b><div class=mu>${dl(t.dt)}${t.prov?' · '+esc(t.prov):''}</div></div>${t.st==='called'?'<span class="tag p">Your turn — go to the counter</span>':`<span class=tag>Position ${t.pos}</span>`}</div>`).join('')||'<p class=mu>No upcoming queues.</p>'}</div>`}
+/* ---------- render / routing ---------- */
+function render(){
+  const v=S.v;document.body.classList.toggle('lp',v==='home');$('#app').innerHTML=v==='home'?home():v==='start'?start():v==='login'?findOrg():v==='org'?portal():cust();
+  $('#who').textContent=v==='org'&&A&&A.slug===S.slug?(A.role==='admin'?'Owner':'Staff'):'';
+  const q=$('#qr');if(q&&window.QRCode){new QRCode(q,{text:base()+'#q-'+S.slug,width:150,height:150})}else if(q){q.textContent='QR unavailable'}}
+async function route(){
+  const h=location.hash.slice(1),K=['features','how','pricing','faq'];
+  if(K.includes(h)){if(S.v!=='home'||!$('#hero')){S.v='home';render()}const el=document.getElementById(h);if(el)el.scrollIntoView({behavior:'smooth'});return}
+  S.v=h.startsWith('o-')?'org':h.startsWith('q-')?'cust':h==='start'?'start':h==='login'?'login':'home';S.slug=h.slice(2);
+  if(['home','start','login'].includes(S.v)){render();window.scrollTo(0,0);return}
+  if(!(S.org&&S.org.slug===S.slug)){$('#app').innerHTML='<div class=card>Loading…</div>';try{S.org=await rpc('public_org',{p_o:S.slug})}catch(e){S.org=null;toast(e.message)}}
+  if(S.org)addRecent(S.slug,S.org.name);
+  if(S.v==='cust'&&S.cs!==S.slug){S.c={step:'dept'};S.cs=S.slug}
+  render()}
+window.addEventListener('hashchange',()=>run(route));
+const fetchStaff=async()=>{S.sv=await rpc('staff_get',{p_o:S.slug,p_c:A.code,p_p:S.sp,p_dt:S.sd})};
+const loadMine=async()=>{try{S.mine=ME&&SESS?await rpc('my_queues',{p_ph:ME,p_sess:SESS}):[]}catch(e){ME='';SESS='';LS.set('qe_me','');LS.set('qe_sess','');S.mine=[]}};
+const saveCfg=async()=>{S.cfg=await rpc('admin_set',{p_o:S.slug,p_e:A.e,p_p:A.p,p_cfg:S.cfg});render();toast('Saved')};
+const stf=async(fn,args,msg)=>{await rpc(fn,Object.assign({p_o:S.slug,p_c:A.code},args));if(msg)toast(msg);await fetchStaff();render()};
+async function loadCnt(){const c=S.c,o=S.org,d=dep(o,c.d),p=pvs(d).find(x=>x.id===c.p);
+  const L=days(advOn(o,d)?14:1).filter(x=>p.days.includes(dow(x)));S.cnt=L.length?await rpc('q_counts',{p_o:S.slug,p_d:c.d,p_p:c.p,p_dates:L}):{}}
+setInterval(()=>run(async()=>{
+  if(document.hidden)return;
+  if(S.v==='cust'&&['me','done'].includes(S.c.step)&&ME){await loadMine();render()}
+  if(S.v==='org'&&A&&A.role==='staff'&&A.slug===S.slug&&$('#live')){await fetchStaff();$('#live').innerHTML=live()}}),5000);
+/* ---------- actions ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT'||b.tagName==='FORM')return;const a=b.dataset.a,id=b.dataset.id,c=S.c;
+  if(b.type==='checkbox'&&!['tgall','tgadv'].includes(a))return;
+  run(async()=>{switch(a){
+  case'tab':S.tab=id;render();break;
+  case'out':A=null;S.cfg=null;S.sv=null;render();break;
+  case'copy':try{await navigator.clipboard.writeText(id);toast('Link copied')}catch(x){toast('Copy not available — select the link text')}break;
+  case'tgall':S.cfg.advAll=b.checked;await saveCfg();break;
+  case'tgadv':S.cfg.depts.find(d=>d.id===id).adv=b.checked;await saveCfg();break;
+  case'deldep':if(S.cfg.depts.length<2)return toast('Keep at least one department');if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tap again to confirm';return}S.cfg.depts=S.cfg.depts.filter(d=>d.id!==id);await saveCfg();break;
+  case'delpv':{const[di,pi]=id.split('|');const d=S.cfg.depts.find(x=>x.id===di);d.pv=d.pv.filter(p=>p.id!==pi);await saveCfg();break}
+  case'next':await stf('staff_next',{p_p:S.sp,p_dt:S.sd});break;
+  case'sv':await stf('staff_act',{p_id:id,p_act:'serve'},'Marked served');break;
+  case'skip':await stf('staff_act',{p_id:id,p_act:'skip'},'Skipped — next token can be called');break;
+  case'again':await stf('staff_act',{p_id:id,p_act:'again'},'Calling again');break;
+  case'cd':{c.d=id;const d=dep(S.org,id);if(d.pv.length>1){c.step='pv'}else{c.p=pvs(d)[0].id;await loadCnt();c.step='date'}render();break}
+  case'cp':c.p=id;await loadCnt();c.step='date';render();break;
+  case'cdt':c.dt=id;c.step='phone';render();break;
+  case'back':{const d=dep(S.org,c.d);if(c.step==='phone')c.step='date';else if(c.step==='date')c.step=d.pv.length>1?'pv':'dept';else c.step='dept';render();break}
+  case'me':await loadMine();c.step='me';render();break;
+  case'restart':S.c={step:'dept'};render();break}})});
+document.addEventListener('change',e=>{const a=e.target.dataset.a;if(a!=='sp'&&a!=='sd')return;
+  if(a==='sp')S.sp=e.target.value;else S.sd=e.target.value;run(async()=>{await fetchStaff();render()})});
+document.addEventListener('submit',e=>{
+  const f=e.target.dataset.f;if(!f)return;e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),fm=e.target,err=m=>{const x=$('#le');if(x)x.textContent=m;else toast(m)};
+  const guard=async fn=>{try{await fn()}catch(x){err(x.message||'Something went wrong')}};
+  guard(async()=>{switch(f){
+  case'reg':{const r=await rpc('org_register',{p_name:v.n,p_owner:v.o,p_email:v.e,p_pass:v.p});S.cfg=await rpc('admin_get',{p_o:r.slug,p_e:v.e,p_p:v.p});A={role:'admin',slug:r.slug,e:v.e,p:v.p};S.org=null;location.hash='o-'+r.slug;toast('Organisation created');break}
+  case'find':{const s=(v.s||'').trim().toLowerCase(),m=s.match(/#o-([a-z0-9-]+)/)||s.match(/^(?:o-)?([a-z0-9][a-z0-9-]*)$/);if(!m)return err('Enter the organisation name from your login link.');location.hash='o-'+m[1];break}
+  case'lin':S.cfg=await rpc('admin_get',{p_o:S.slug,p_e:v.e,p_p:v.p});A={role:'admin',slug:S.slug,e:v.e,p:v.p};render();break;
+  case'lcode':{const code=v.c.trim().toUpperCase(),sv=await rpc('staff_get',{p_o:S.slug,p_c:code,p_p:'any',p_dt:TODAY()});A={role:'staff',slug:S.slug,code};S.sd=TODAY();S.sp=sv.pv.length?sv.pv[0].id:'any';await fetchStaff();render();break}
+  case'dep':S.cfg.depts.push({id:uid(),name:v.n.trim(),code:'',adv:false,pv:[]});await saveCfg();break;
+  case'pv':{const dys=[...fm.querySelectorAll('[name=day]:checked')].map(x=>+x.value);if(!dys.length)return toast('Pick at least one working day');S.cfg.depts.find(d=>d.id===fm.dataset.id).pv.push({id:uid(),name:v.n.trim(),days:dys,from:v.f,to:v.t});await saveCfg();break}
+  case'ph':{const ph=v.ph.replace(/\D/g,'').slice(-10);if(ph.length!==10)return err('Enter a valid 10-digit mobile number.');const c=S.c,r=await rpc('book_token',{p_o:S.slug,p_d:c.d,p_p:c.p,p_dt:c.dt,p_ph:ph});c.ph=ph;ME=ph;SESS=r.sess;LS.set('qe_me',ME);LS.set('qe_sess',SESS);c.res=r;await loadMine();c.step='done';render();break}
+  case'look':{const n=await rpc('staff_serve_key',{p_o:S.slug,p_c:A.code,p_p:S.sp,p_dt:S.sd,p_k:v.k});fm.reset();await fetchStaff();render();toast('#'+n+' marked served');break}
+  case'sbook':{const ph=v.ph.replace(/\D/g,'').slice(-10);const r=await rpc('staff_book',{p_o:S.slug,p_c:A.code,p_p:S.sp,p_dt:v.dt,p_ph:ph});fm.reset();await fetchStaff();render();toast('Token #'+r.n+' issued · '+r.cid);break}}})});
+run(route);
+</script></body></html>
